@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Lean and build
         uses: leanprover/lean-action@v1
@@ -40,7 +40,7 @@ jobs:
         run: lake env lean TwoPlusTwo/Audit.lean | tee docs/audit.txt
 
       - name: Upload audit
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lean-audit
           path: docs/audit.txt
