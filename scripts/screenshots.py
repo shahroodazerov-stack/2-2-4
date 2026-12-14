@@ -136,10 +136,10 @@ def hero(browser) -> None:
 # --------------------------------------------------------------------------- #
 
 TERM_CSS = """
-.wrap { width: 1600px; height: 1250px; background: #0d1117; padding: 46px 60px;
+.wrap { width: 1600px; height: 1300px; background: #0d1117; padding: 46px 60px;
   color: #c9d1d9; font-family: {MONO}; }
 .window { border: 1px solid #30363d; border-radius: 16px; overflow: hidden;
-  background: #0d1117; box-shadow: 0 30px 80px rgba(0,0,0,.55); height: 1158px; }
+  background: #0d1117; box-shadow: 0 30px 80px rgba(0,0,0,.55); height: 1208px; }
 .bar { height: 52px; background: #161b22; border-bottom: 1px solid #30363d;
   display: flex; align-items: center; padding: 0 20px; gap: 9px; }
 .bar .c { width: 14px; height: 14px; border-radius: 50%; }
@@ -192,11 +192,10 @@ def terminal_build(browser) -> None:
       {audit_block}
       <hr>
       <div><span class="hl">==&gt; Verification complete</span></div>
-      <div class="comment"># exit code 0 &middot; Lean 4.36.0 &middot; no external dependencies</div>
     </div>
   </div>
 </div>"""
-    render("terminal-build.png", body, TERM_CSS, 1600, 1250, browser)
+    render("terminal-build.png", body, TERM_CSS, 1600, 1300, browser)
 
 
 # --------------------------------------------------------------------------- #
@@ -293,11 +292,11 @@ def proof_explorer(browser) -> None:
 # --------------------------------------------------------------------------- #
 
 AUDIT_CSS = """
-.wrap { width: 1600px; height: 1120px; background:
+.wrap { width: 1600px; height: 1200px; background:
   radial-gradient(900px 500px at 80% 0%, #1b2a4a 0%, #0b1020 60%, #070a14 100%);
   padding: 48px 58px; color: #e6edf3; font-family: {MONO}; }
 .card { border: 1px solid #26324a; border-radius: 18px; background: rgba(10,16,30,.72);
-  height: 1024px; padding: 34px 42px; box-shadow: 0 30px 90px rgba(0,0,0,.45); }
+  height: 1104px; padding: 34px 42px; box-shadow: 0 30px 90px rgba(0,0,0,.45); }
 .head { display: flex; justify-content: space-between; align-items: center;
   border-bottom: 1px solid #26324a; padding-bottom: 20px; margin-bottom: 24px; }
 h1 { font-family: {SANS}; margin: 0; font-size: 34px; letter-spacing: -.01em; color: #f8fafc; }
@@ -334,6 +333,7 @@ def axiom_audit(browser) -> None:
         ("Binary.val_add", ["propext", "Quot.sound"]),
         ("Algebra.AddMonoidWithOne.two_add_two", ["propext"]),
         ("SetModel.VSet.two_add_two", ["propext", "Classical.choice", "Quot.sound"]),
+        ("PeanoStruct.two_add_two", ["Classical.choice"]),
         ("TwoPlusTwo.main", None),
     ]
     row_html = []
@@ -355,7 +355,7 @@ def axiom_audit(browser) -> None:
     <div class="small">Lean 4.36.0 &middot; docs/audit.txt</div>
   </div>
 </div></div>"""
-    render("axiom-audit.png", body, AUDIT_CSS, 1600, 1120, browser)
+    render("axiom-audit.png", body, AUDIT_CSS, 1600, 1200, browser)
 
 
 # --------------------------------------------------------------------------- #

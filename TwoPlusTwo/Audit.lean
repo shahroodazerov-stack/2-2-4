@@ -30,6 +30,7 @@ namespace TwoPlusTwo.Audit
 #print axioms Binary.val_add
 #print axioms Algebra.AddMonoidWithOne.two_add_two
 #print axioms SetModel.VSet.two_add_two
+#print axioms PeanoStruct.two_add_two
 #print axioms main
 
 -- Computational checks.

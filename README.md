@@ -82,7 +82,7 @@ theorem main_algebra (α : Type) [Algebra.AddMonoidWithOne α] :
 | Foundation | Module | Theorem | Axiom audit |
 |---|---|---|---|
 | Initial Peano algebra | `TwoPlusTwo/Peano/Core.lean` | `PNat.two_add_two` | none |
-| Dedekind–Peano categoricity | `TwoPlusTwo/Peano/Universal.lean` | `PeanoStruct.two_add_two` | `propext`, `Classical.choice`, `Quot.sound` |
+| Dedekind–Peano categoricity | `TwoPlusTwo/Peano/Universal.lean` | `PeanoStruct.two_add_two` | `Classical.choice` |
 | Equational logic | `TwoPlusTwo/Logic/Equational.lean` | `derivable_two_add_two` | none |
 | Ground completeness | `TwoPlusTwo/Logic/Normalization.lean` | `derivable_iff_denote_eq` | `propext` |
 | Church numerals | `TwoPlusTwo/Church/Numerals.lean` | `cadd_two_two` | none |
@@ -155,6 +155,7 @@ The audit reports:
 'TwoPlusTwo.Church.cadd_two_two' does not depend on any axioms
 'TwoPlusTwo.Binary.val_add' depends on axioms: [propext, Quot.sound]
 'TwoPlusTwo.SetModel.VSet.two_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPlusTwo.PeanoStruct.two_add_two' depends on axioms: [Classical.choice]
 'TwoPlusTwo.main' does not depend on any axioms
 ```
 

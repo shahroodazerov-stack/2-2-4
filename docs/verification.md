@@ -45,6 +45,7 @@ $ lake env lean TwoPlusTwo/Audit.lean
 'TwoPlusTwo.Binary.val_add' depends on axioms: [propext, Quot.sound]
 'TwoPlusTwo.Algebra.AddMonoidWithOne.two_add_two' depends on axioms: [propext]
 'TwoPlusTwo.SetModel.VSet.two_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPlusTwo.PeanoStruct.two_add_two' depends on axioms: [Classical.choice]
 'TwoPlusTwo.main' does not depend on any axioms
 4
 true

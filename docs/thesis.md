@@ -749,13 +749,16 @@ The current audit output is:
 'TwoPlusTwo.Binary.val_add' depends on axioms: [propext, Quot.sound]
 'TwoPlusTwo.Algebra.AddMonoidWithOne.two_add_two' depends on axioms: [propext]
 'TwoPlusTwo.SetModel.VSet.two_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPlusTwo.PeanoStruct.two_add_two' depends on axioms: [Classical.choice]
 'TwoPlusTwo.main' does not depend on any axioms
 ```
 
 The dependencies are standard Lean axioms, not `sorry`.  The primary theorem
 `TwoPlusTwo.main` is axiom-free.  The `propext` dependencies in the metatheory
 come from propositional extensionality in subtype and equality reasoning; they
-are expected and documented.
+are expected and documented.  The categoricity theorem
+`PeanoStruct.two_add_two` depends only on `Classical.choice`, which is used in
+the construction of the inverse of the unique homomorphism.
 
 ## 9.3 No `sorry`
 
