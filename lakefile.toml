@@ -1,0 +1,6 @@
+name = "two_plus_two"
+version = "1.0.0"
+defaultTargets = ["TwoPlusTwo"]
+
+[[lean_lib]]
+name = "TwoPlusTwo"

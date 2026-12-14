@@ -1,0 +1,10 @@
+/.lake/
+/build/
+*.olean
+*.ilean
+*.trace
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+/docs/thesis.html
