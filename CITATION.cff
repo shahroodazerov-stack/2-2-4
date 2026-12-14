@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+title: "Two Plus Two Is Four: A Mechanized Thesis in Six Foundations"
+authors:
+  - name: "The 2+2=4 Formalization Project"
+type: software
+version: 1.0.0
+date-released: 2026-12-14
+url: "https://github.com/shahroodazerov-stack/2-2-4"
+license: MIT
+keywords:
+  - lean4
+  - formal-verification
+  - peano-arithmetic
+  - church-numerals
+  - proof-assistant
+abstract: >-
+  A machine-checked study of 2 + 2 = 4 in six foundational settings:
+  Peano arithmetic, equational logic, type theory, Boolean circuits,
+  von Neumann set theory, and universal algebra.

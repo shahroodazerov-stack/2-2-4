@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Lean and build
+        uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: true
+
+      - name: Reject sorry/admit
+        run: |
+          if grep -RIn --include='*.lean' -E '\b(sorry|admit)\b' TwoPlusTwo TwoPlusTwo.lean; then
+            echo "::error::forbidden placeholder found"
+            exit 1
+          fi
+
+      - name: Reject user-declared axioms
+        run: |
+          if grep -RIn --include='*.lean' -E '^[[:space:]]*axiom[[:space:]]' TwoPlusTwo TwoPlusTwo.lean; then
+            echo "::error::user-declared axiom found"
+            exit 1
+          fi
+
+      - name: Axiom and computation audit
+        run: lake env lean TwoPlusTwo/Audit.lean | tee docs/audit.txt
+
+      - name: Upload audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-audit
+          path: docs/audit.txt

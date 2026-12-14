@@ -1,0 +1,18 @@
+'TwoPlusTwo.PNat.two_add_two' does not depend on any axioms
+'TwoPlusTwo.PNat.add_comm' does not depend on any axioms
+'TwoPlusTwo.Logic.derivable_two_add_two' does not depend on any axioms
+'TwoPlusTwo.Logic.consistent' depends on axioms: [propext]
+'TwoPlusTwo.Logic.normalize_eq_iff_derivable' depends on axioms: [propext]
+'TwoPlusTwo.Logic.decideEq_iff' depends on axioms: [propext]
+'TwoPlusTwo.Church.cadd_two_two' does not depend on any axioms
+'TwoPlusTwo.Binary.val_add' depends on axioms: [propext, Quot.sound]
+'TwoPlusTwo.Algebra.AddMonoidWithOne.two_add_two' depends on axioms: [propext]
+'TwoPlusTwo.SetModel.VSet.two_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoPlusTwo.main' does not depend on any axioms
+4
+true
+false
+[false, false, true]
+4
+4
+4
